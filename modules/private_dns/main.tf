@@ -15,6 +15,3 @@ resource "azurerm_private_dns_zone_virtual_network_link" "this" {
   registration_enabled = true
 }
 
-output "ids" {
-  value = { for key, zone in azurerm_private_dns_zone.this : key => zone.id }
-}

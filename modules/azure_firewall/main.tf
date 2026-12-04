@@ -14,6 +14,3 @@ resource "azurerm_firewall" "this" {
   }
 }
 
-output "ids" {
-  value = { for key, firewall in azurerm_firewall.this : key => firewall.id }
-}

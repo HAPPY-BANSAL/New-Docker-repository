@@ -12,12 +12,14 @@ Each child module contains only `main.tf` and `variable.tf`. Resource modules
 take keyed maps and use `for_each`, so instances can be added by extending the
 maps in the dev configuration. The dev root configuration contains
 `provider.tf`, `main.tf`, `variable.tf`, and `terraform.tfvars`.
+Child modules have no output blocks; the root uses Azure data sources to look
+up resource IDs and VM addresses needed for module wiring.
 
 ### Deploy
 
 1. Authenticate with Azure CLI (`az login`) and select the intended subscription.
-2. Edit `environments/dev/terraform.tfvars` and replace the empty
-   `ssh_public_key` value with your SSH **public** key.
+2. Add your desired values to `environments/dev/terraform.tfvars`, including
+   your SSH **public** key.
 3. From `environments/dev`, run:
 
    ```sh

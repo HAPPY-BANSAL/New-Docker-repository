@@ -7,10 +7,3 @@ resource "azurerm_subnet" "this" {
   address_prefixes     = [each.value.address_prefix]
 }
 
-output "ids" {
-  value = { for key, subnet in azurerm_subnet.this : key => subnet.id }
-}
-
-output "names" {
-  value = { for key, subnet in azurerm_subnet.this : key => subnet.name }
-}

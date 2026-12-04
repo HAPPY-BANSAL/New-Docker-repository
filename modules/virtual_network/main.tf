@@ -7,10 +7,3 @@ resource "azurerm_virtual_network" "this" {
   address_space       = each.value.address_space
 }
 
-output "ids" {
-  value = { for key, virtual_network in azurerm_virtual_network.this : key => virtual_network.id }
-}
-
-output "names" {
-  value = { for key, virtual_network in azurerm_virtual_network.this : key => virtual_network.name }
-}

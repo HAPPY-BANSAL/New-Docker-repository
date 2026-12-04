@@ -26,10 +26,3 @@ resource "azurerm_key_vault" "this" {
   public_network_access_enabled = true
 }
 
-output "ids" {
-  value = { for key, vault in azurerm_key_vault.this : key => vault.id }
-}
-
-output "names" {
-  value = { for key, vault in azurerm_key_vault.this : key => vault.name }
-}

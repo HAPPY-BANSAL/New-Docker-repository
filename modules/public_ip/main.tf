@@ -8,10 +8,3 @@ resource "azurerm_public_ip" "this" {
   sku                 = "Standard"
 }
 
-output "ids" {
-  value = { for key, public_ip in azurerm_public_ip.this : key => public_ip.id }
-}
-
-output "ip_addresses" {
-  value = { for key, public_ip in azurerm_public_ip.this : key => public_ip.ip_address }
-}

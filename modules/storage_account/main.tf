@@ -21,10 +21,3 @@ resource "azurerm_storage_account" "this" {
   allow_nested_items_to_be_public = false
 }
 
-output "ids" {
-  value = { for key, account in azurerm_storage_account.this : key => account.id }
-}
-
-output "names" {
-  value = { for key, account in azurerm_storage_account.this : key => account.name }
-}

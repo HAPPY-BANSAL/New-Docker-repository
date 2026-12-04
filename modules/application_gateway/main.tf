@@ -74,6 +74,3 @@ resource "azurerm_application_gateway" "this" {
   }
 }
 
-output "ids" {
-  value = { for gateway_key, gateway in azurerm_application_gateway.this : gateway_key => gateway.id }
-}
